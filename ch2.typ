@@ -27,14 +27,14 @@
 ]
 
 #def[Identity and zero transformations][
-  #notation($I_V$): $V -> V$, $I_V (x) = x$. #notation($T_0$): $V -> W$, $T_0 (x) = 0$. Both are linear.
+  #notation($I_V$, meaning: [Identity map on $V$]): $V -> V$, $I_V (x) = x$. #notation($T_0$, meaning: [Zero transformation]): $V -> W$, $T_0 (x) = 0$. Both are linear.
   Write $I$ for $I_V$ when $V$ is clear.
 ]
 
 #def[Null space, range][
   For linear $T: V -> W$:
-  #notation($N(T)$) $= {x in V : T(x) = 0}$ (_null space_ / kernel),
-  #notation($R(T)$) $= {T(x) : x in V}$ (_range_ / image).
+  #notation($N(T)$, meaning: [Null space (kernel) of $T$]) $= {x in V : T(x) = 0}$ (_null space_ / kernel),
+  #notation($R(T)$, meaning: [Range (image) of $T$]) $= {T(x) : x in V}$ (_range_ / image).
 ]
 
 #thm[2.1 — $N(T)$, $R(T)$ are subspaces][
@@ -55,7 +55,7 @@
 ]
 
 #def[Nullity, rank][
-  If $N(T)$, $R(T)$ are finite-dimensional: #notation($nullity(T)$) $= dim N(T)$, #notation($rank(T)$) $= dim R(T)$.
+  If $N(T)$, $R(T)$ are finite-dimensional: #notation($nullity(T)$, meaning: [$dim N(T)$]) $= dim N(T)$, #notation($rank(T)$, meaning: [$dim R(T)$]) $= dim R(T)$.
 ]
 
 #thm[2.3 — Dimension Theorem (rank–nullity)][
@@ -114,7 +114,7 @@
 
 #def[$T$-invariant subspace, restriction (§2.1 exercises)][
   $T: V -> V$ linear. A subspace $W$ is _$T$-invariant_ if $T(W) subset.eq W$ ($T(x) in W$ $forall x in W$).
-  Then the _restriction_ #notation($T_W$): $W -> W$, $T_W (x) = T(x)$, is linear. (See §5.4.)
+  Then the _restriction_ #notation($T_W$, meaning: [Restriction of $T$ to invariant $W$]): $W -> W$, $T_W (x) = T(x)$, is linear. (See §5.4.)
 ]
 
 == 2.2 The Matrix Representation of a Linear Transformation
@@ -127,15 +127,15 @@
 
 #def[Coordinate vector][
   Let $beta = {u_1, dots, u_n}$ be an ordered basis for $V$, $x in V$, and $x = sum a_i u_i$ (unique by Thm 1.8).
-  The _coordinate vector of $x$ relative to $beta$_ is #notation($[x]_beta$) $= (a_1, dots, a_n)^t in F^n$.
+  The _coordinate vector of $x$ relative to $beta$_ is #notation($[x]_beta$, meaning: [Coordinates of $x$ in basis $beta$]) $= (a_1, dots, a_n)^t in F^n$.
   Note $[u_i]_beta = e_i$; the map $x |-> [x]_beta$ is linear (Thm 2.21).
 ]
 
 #def[Matrix representation $[T]_beta^gamma$][
   Let $T: V -> W$ be linear, $beta = {v_1, dots, v_n}$ and $gamma = {w_1, dots, w_m}$ ordered bases. Write
   $T(v_j) = sum_(i=1)^m a_(i j) w_i$ ($1 <= j <= n$; the $a_(i j)$ are unique). The $m times n$ matrix $A = (a_(i j))$ is the
-  _matrix representing $T$ in the ordered bases $beta$ and $gamma$_: #notation($[T]_beta^gamma$) $= A$.
-  If $V = W$ and $beta = gamma$, write #notation($[T]_beta$).
+  _matrix representing $T$ in the ordered bases $beta$ and $gamma$_: #notation($[T]_beta^gamma$, meaning: [Matrix of $T$ in bases $beta$, $gamma$]) $= A$.
+  If $V = W$ and $beta = gamma$, write #notation($[T]_beta$, meaning: [Matrix of $T$ in basis $beta$]).
   *Key fact:* column $j$ of $[T]_beta^gamma$ is $[T(v_j)]_gamma$. By Cor. to 2.6, $[U]_beta^gamma = [T]_beta^gamma => U = T$.
 ]
 
@@ -154,7 +154,7 @@
 ]
 
 #def[$Lin(V, W)$][
-  #notation($Lin(V, W)$) $=$ the vector space of all linear transformations $V -> W$. #notation($Lin(V)$) $= Lin(V, V)$.
+  #notation($Lin(V, W)$, meaning: [Linear maps $V -> W$]) $=$ the vector space of all linear transformations $V -> W$. #notation($Lin(V)$, meaning: [Linear operators on $V$]) $= Lin(V, V)$.
 ]
 
 #thm[2.8 — Representation respects $+$ and scaling][
@@ -168,7 +168,7 @@
 ]
 
 #def[Kronecker delta, identity matrix][
-  #notation($delta_(i j)$) $= 1$ if $i = j$, $0$ if $i != j$. The $n times n$ _identity matrix_ #notation($I_n$) has
+  #notation($delta_(i j)$, meaning: [Kronecker delta]) $= 1$ if $i = j$, $0$ if $i != j$. The $n times n$ _identity matrix_ #notation($I_n$, meaning: [$n times n$ identity matrix]) has
   $(I_n)_(i j) = delta_(i j)$.
 ]
 
@@ -259,7 +259,7 @@
 ]
 
 #def[Left-multiplication transformation $L_A$][
-  For $A in M_(m times n) (F)$: #notation($L_A$): $F^n -> F^m$, $L_A (x) = A x$.
+  For $A in M_(m times n) (F)$: #notation($L_A$, meaning: [Left multiplication $x |-> A x$]): $F^n -> F^m$, $L_A (x) = A x$.
 ]
 
 #thm[2.15 — Properties of $L_A$][
@@ -293,7 +293,7 @@
 
 #def[Inverse of a linear map][
   $T: V -> W$ linear. $U: W -> V$ is an _inverse_ of $T$ if $T U = I_W$ and $U T = I_V$. $T$ is _invertible_ if it has
-  an inverse; the inverse is unique, denoted #notation($T^(-1)$).
+  an inverse; the inverse is unique, denoted #notation($T^(-1)$, meaning: [Inverse of a linear map]).
 ]
 
 #prop[§2.4 — Facts on inverses][
@@ -322,7 +322,7 @@
 
 #def[Invertible matrix][
   $A in M_(n times n) (F)$ is _invertible_ if $exists B in M_(n times n) (F)$ with $A B = B A = I$. Such $B$ is unique
-  ($C = C I = C(A B) = (C A) B = B$) and is denoted #notation($A^(-1)$).
+  ($C = C I = C(A B) = (C A) B = B$) and is denoted #notation($A^(-1)$, meaning: [Inverse of a matrix]).
 ]
 
 #thm[2.18 — $T$ invertible ⟺ $[T]_beta^gamma$ invertible][
@@ -348,7 +348,7 @@
 ]
 
 #def[Isomorphism][
-  $V$ is _isomorphic_ to $W$, #notation($V tilde.equiv W$), if $exists$ an invertible linear $T: V -> W$; such $T$ is an
+  $V$ is _isomorphic_ to $W$, #notation($V tilde.equiv W$, meaning: [$V$ is isomorphic to $W$]), if $exists$ an invertible linear $T: V -> W$; such $T$ is an
   _isomorphism_ from $V$ onto $W$. ("Is isomorphic to" is an equivalence relation.)
 ]
 
@@ -378,7 +378,7 @@
 ]
 
 #def[Standard representation $phi_beta$][
-  For an ordered basis $beta$ of an $n$-dimensional $V$ over $F$: #notation($phi_beta$): $V -> F^n$, $phi_beta (x) = [x]_beta$.
+  For an ordered basis $beta$ of an $n$-dimensional $V$ over $F$: #notation($phi_beta$, meaning: [Standard representation $x |-> [x]_beta$]): $V -> F^n$, $phi_beta (x) = [x]_beta$.
 ]
 
 #thm[2.21 — $phi_beta$ is an isomorphism][

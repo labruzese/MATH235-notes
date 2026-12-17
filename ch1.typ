@@ -23,20 +23,20 @@ Throughout, $F$ denotes a field (in practice $RR$ or $CC$).
 ]
 
 #def[$n$-tuples, $F^n$][
-  #notation($F^n$) $= {(a_1, dots, a_n) : a_i in F}$, with entrywise addition and scalar multiplication.
+  #notation($F^n$, meaning: [$n$-tuples over $F$]) $= {(a_1, dots, a_n) : a_i in F}$, with entrywise addition and scalar multiplication.
   $(a_1, dots, a_n) = (b_1, dots, b_n) <=> a_i = b_i space forall i$. Elements may be written as row or column vectors.
 ]
 
 #def[Matrices, $M_(m times n) (F)$][
   An $m times n$ matrix over $F$ is a rectangular array with $m$ rows and $n$ columns; $A_(i j)$ is the entry in row $i$,
-  column $j$. #notation($M_(m times n) (F)$) $=$ set of all $m times n$ matrices over $F$, with
+  column $j$. #notation($M_(m times n) (F)$, meaning: [$m times n$ matrices over $F$]) $=$ set of all $m times n$ matrices over $F$, with
   $(A + B)_(i j) = A_(i j) + B_(i j)$ and $(c A)_(i j) = c A_(i j)$.
-  The _zero matrix_ #notation($O$) has all entries $0$. $A$ is _square_ if $m = n$; its _diagonal entries_ are $A_(i i)$.
+  The _zero matrix_ #notation($O$, meaning: [Zero matrix]) has all entries $0$. $A$ is _square_ if $m = n$; its _diagonal entries_ are $A_(i i)$.
   $A = B <=> A_(i j) = B_(i j) space forall i, j$.
 ]
 
 #def[Function space $cal(F)(S, F)$][
-  For a nonempty set $S$: #notation($cal(F)(S, F)$) $=$ set of all functions $f: S -> F$, with
+  For a nonempty set $S$: #notation($cal(F)(S, F)$, meaning: [Functions $S -> F$]) $=$ set of all functions $f: S -> F$, with
   $(f + g)(s) = f(s) + g(s)$, $(c f)(s) = c f(s)$. $f = g <=> f(s) = g(s) space forall s in S$.
 ]
 
@@ -44,7 +44,7 @@ Throughout, $F$ denotes a field (in practice $RR$ or $CC$).
   A polynomial with coefficients in $F$ is $f(x) = a_n x^n + dots.c + a_1 x + a_0$, $a_i in F$.
   The _zero polynomial_ has all $a_i = 0$. If $f != 0$, $deg f =$ largest $k$ with $a_k != 0$; by convention
   $deg 0 = -1$. Two polynomials are equal iff all coefficients agree.
-  #notation($P(F)$) $=$ set of all polynomials over $F$, with coefficient-wise addition and scalar multiplication.
+  #notation($P(F)$, meaning: [Polynomials over $F$]) $=$ set of all polynomials over $F$, with coefficient-wise addition and scalar multiplication.
 ]
 
 #def[Sequences][
@@ -68,7 +68,7 @@ Throughout, $F$ denotes a field (in practice $RR$ or $CC$).
 ]
 
 #cor[1.1 Cor. 2 — Uniqueness of additive inverses][
-  For each $x in V$, the vector $y$ in (VS 4) is unique; it is the _additive inverse_ #notation($-x$).
+  For each $x in V$, the vector $y$ in (VS 4) is unique; it is the _additive inverse_ #notation($-x$, meaning: [Additive inverse of $x$]).
   Write $y - x := y + (-x)$.
 ]
 #proof[
@@ -109,7 +109,7 @@ Throughout, $F$ denotes a field (in practice $RR$ or $CC$).
 ]
 
 #def[Transpose, symmetric matrix][
-  For $A in M_(m times n) (F)$, the _transpose_ #notation($A^t$) $in M_(n times m) (F)$ has $(A^t)_(i j) = A_(j i)$.
+  For $A in M_(m times n) (F)$, the _transpose_ #notation($A^t$, meaning: [Transpose of $A$]) $in M_(n times m) (F)$ has $(A^t)_(i j) = A_(j i)$.
   $A$ is _symmetric_ if $A^t = A$ (so $A$ is square).
 ]
 
@@ -123,12 +123,12 @@ Throughout, $F$ denotes a field (in practice $RR$ or $CC$).
 ]
 
 #def[Trace][
-  For $M in M_(n times n) (F)$: #notation($tr(M)$) $= sum_(i=1)^n M_(i i)$.
+  For $M in M_(n times n) (F)$: #notation($tr(M)$, meaning: [Trace (sum of diagonal entries)]) $= sum_(i=1)^n M_(i i)$.
   Facts: $tr(a A + b B) = a tr(A) + b tr(B)$, $tr(A^t) = tr(A)$, and (§2.3) $tr(A B) = tr(B A)$.
 ]
 
 #prop[§1.3 — $P_n (F)$ is a subspace][
-  #notation($P_n (F)$) $= {f in P(F) : deg f <= n}$ is a subspace of $P(F)$ (it contains $0$ since $deg 0 = -1$).
+  #notation($P_n (F)$, meaning: [Polynomials of degree $<= n$]) $= {f in P(F) : deg f <= n}$ is a subspace of $P(F)$ (it contains $0$ since $deg 0 = -1$).
 ]
 
 #thm[1.4 — Intersections of subspaces][
@@ -145,12 +145,12 @@ Throughout, $F$ denotes a field (in practice $RR$ or $CC$).
 ]
 
 #def[Sum of subsets (§1.3 exercises)][
-  For nonempty $S_1, S_2 subset.eq V$: #notation($S_1 + S_2$) $= {x + y : x in S_1, y in S_2}$.
+  For nonempty $S_1, S_2 subset.eq V$: #notation($S_1 + S_2$, meaning: [Sum of two subsets]) $= {x + y : x in S_1, y in S_2}$.
   If $W_1, W_2$ are subspaces, $W_1 + W_2$ is the smallest subspace of $V$ containing both $W_1$ and $W_2$.
 ]
 
 #def[Direct sum of two subspaces (§1.3 exercises)][
-  $V$ is the _direct sum_ of subspaces $W_1, W_2$, written #notation($V = W_1 plus.o W_2$), if
+  $V$ is the _direct sum_ of subspaces $W_1, W_2$, written $V =$ #notation($W_1 plus.o W_2$, meaning: [Direct sum of two subspaces]), if
   $W_1 inter W_2 = {0}$ and $W_1 + W_2 = V$.
   Equivalently: each $v in V$ can be written _uniquely_ as $v = w_1 + w_2$ with $w_1 in W_1$, $w_2 in W_2$.
   (General version: §5.2.)
@@ -171,7 +171,7 @@ Throughout, $F$ denotes a field (in practice $RR$ or $CC$).
 ]
 
 #def[Span][
-  For $S subset.eq V$, $S != emptyset$: #notation($span(S)$) $=$ the set of all linear combinations of vectors of $S$.
+  For $S subset.eq V$, $S != emptyset$: #notation($span(S)$, meaning: [Span of $S$]) $=$ the set of all linear combinations of vectors of $S$.
   Convention: $span(emptyset) = {0}$.
 ]
 
@@ -302,7 +302,7 @@ Throughout, $F$ denotes a field (in practice $RR$ or $CC$).
 ]
 
 #def[Finite-dimensional, dimension][
-  $V$ is _finite-dimensional_ if it has a finite basis; then #notation($dim(V)$) $=$ the (unique) number of vectors in
+  $V$ is _finite-dimensional_ if it has a finite basis; then #notation($dim(V)$, meaning: [Dimension of $V$]) $=$ the (unique) number of vectors in
   any basis. Otherwise $V$ is _infinite-dimensional_.
   E.g. $dim {0} = 0$, $dim F^n = n$, $dim M_(m times n) (F) = m n$, $dim P_n (F) = n + 1$; $dim_CC CC = 1$, $dim_RR CC = 2$;
   $P(F)$ is infinite-dimensional.

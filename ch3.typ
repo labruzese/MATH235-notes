@@ -43,7 +43,7 @@
 == 3.2 The Rank of a Matrix and Matrix Inverses
 
 #def[Rank of a matrix][
-  For $A in M_(m times n) (F)$: #notation($rank(A)$) $:= rank(L_A)$ ($= dim R(L_A)$).
+  For $A in M_(m times n) (F)$: #notation($rank(A)$, meaning: [Rank of a matrix, $rank(L_A)$]) $:= rank(L_A)$ ($= dim R(L_A)$).
   Note: $A in M_(n times n) (F)$ is invertible $<=> rank(A) = n$ (Thm 2.5, Cor. 2 to 2.18).
 ]
 
@@ -141,7 +141,7 @@
 ]
 
 #def[Augmented matrix][
-  For $A in M_(m times n) (F)$, $B in M_(m times p) (F)$: the _augmented matrix_ #notation($(A | B)$) is the
+  For $A in M_(m times n) (F)$, $B in M_(m times p) (F)$: the _augmented matrix_ #notation($(A | B)$, meaning: [Augmented matrix]) is the
   $m times (n + p)$ matrix whose first $n$ columns are those of $A$ and last $p$ are those of $B$.
   Note $M (A | B) = (M A | M B)$.
 ]
@@ -169,7 +169,7 @@
 
 #def[Homogeneous system][
   $A x = b$ is _homogeneous_ if $b = 0$, _nonhomogeneous_ otherwise. For any $A x = b$, the _corresponding homogeneous
-  system_ is $A x = 0$; its solution set is denoted #notation($K_H$).
+  system_ is $A x = 0$; its solution set is denoted #notation($K_H$, meaning: [Solution set of $A x = 0$]).
 ]
 
 #thm[3.8 — Solutions of a homogeneous system][

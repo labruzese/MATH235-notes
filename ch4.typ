@@ -6,7 +6,7 @@
 == 4.1 Determinants of Order 2
 
 #def[Determinant of a $2 times 2$ matrix][
-  For $A = mat(a, b; c, d) in M_(2 times 2) (F)$: #notation($det(A)$) $= |A| = a d - b c$.
+  For $A = mat(a, b; c, d) in M_(2 times 2) (F)$: #notation($det(A)$, meaning: [Determinant of $A$]) $= |A| = a d - b c$.
   Note: $det$ is _not_ linear on $M_(2 times 2) (F)$ (in general $det(A + B) != det(A) + det(B)$).
 ]
 
@@ -40,14 +40,14 @@
 == 4.2 Determinants of Order $n$
 
 #def[Minor matrix $tilde(A)_(i j)$][
-  For $A in M_(n times n) (F)$, $n >= 2$: #notation($tilde(A)_(i j)$) is the $(n-1) times (n-1)$ matrix obtained from $A$ by
+  For $A in M_(n times n) (F)$, $n >= 2$: #notation($tilde(A)_(i j)$, meaning: [$A$ minus row $i$ and column $j$]) is the $(n-1) times (n-1)$ matrix obtained from $A$ by
   deleting row $i$ and column $j$.
 ]
 
 #def[Determinant of an $n times n$ matrix; cofactor][
   For $A in M_(n times n) (F)$: if $n = 1$, $det(A) = A_(11)$. For $n >= 2$, recursively
   $ det(A) = sum_(j=1)^n (-1)^(1+j) A_(1 j) det(tilde(A)_(1 j)). $
-  The scalar #notation($c_(i j)$) $= (-1)^(i+j) det(tilde(A)_(i j))$ is the _cofactor_ of the entry of $A$ in row $i$,
+  The scalar #notation($c_(i j)$, meaning: [$(i, j)$-cofactor]) $= (-1)^(i+j) det(tilde(A)_(i j))$ is the _cofactor_ of the entry of $A$ in row $i$,
   column $j$. So $det(A) = A_(11) c_(11) + dots.c + A_(1 n) c_(1 n)$ (_cofactor expansion along the first row_).
   Agrees with §4.1 for $n = 2$. Also $det(I_n) = 1$.
 ]
@@ -212,7 +212,7 @@
 ]
 
 #def[Determinant of a linear operator][
-  For a linear operator $T$ on finite-dimensional $V$: #notation($det(T)$) $:= det([T]_beta)$ for any ordered basis $beta$.
+  For a linear operator $T$ on finite-dimensional $V$: #notation($det(T)$, meaning: [Determinant of an operator]) $:= det([T]_beta)$ for any ordered basis $beta$.
   Well-defined since matrices of $T$ in different bases are similar (2.23) and similar matrices have equal determinants.
 ]
 

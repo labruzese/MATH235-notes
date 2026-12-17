@@ -51,7 +51,7 @@
 
 #def[Characteristic polynomial (operator)][
   $T$ a linear operator on $n$-dimensional $V$ with ordered basis $beta$, $A = [T]_beta$. The _characteristic polynomial_
-  of $T$ is that of $A$: $f(t) = det(A - t I_n)$, also written #notation($det(T - t I)$). Independent of $beta$: if
+  of $T$ is that of $A$: $f(t) = det(A - t I_n)$, also written #notation($det(T - t I)$, meaning: [Characteristic polynomial of $T$]). Independent of $beta$: if
   $B = Q^(-1) A Q$ then $det(B - t I) = det(Q^(-1)(A - t I) Q) = det(A - t I)$. (Similar matrices have the same
   characteristic polynomial.)
 ]
@@ -127,7 +127,7 @@
 
 #def[Eigenspace][
   $T$ a linear operator on $V$, $lambda$ an eigenvalue. The _eigenspace_ of $T$ for $lambda$ is
-  #notation($E_lambda$) $= {x in V : T(x) = lambda x} = N(T - lambda I_V)$. The eigenspace of a matrix $A$ is that of $L_A$.
+  #notation($E_lambda$, meaning: [Eigenspace of $lambda$]) $= {x in V : T(x) = lambda x} = N(T - lambda I_V)$. The eigenspace of a matrix $A$ is that of $L_A$.
   $E_lambda$ is a subspace consisting of $0$ and the eigenvectors for $lambda$;
   $dim(E_lambda) = nullity(T - lambda I) = n - rank(T - lambda I)$.
 ]
@@ -165,13 +165,13 @@
 ]
 
 #def[Sum of subspaces][
-  For subspaces $W_1, dots, W_k$ of $V$: #notation($sum_(i=1)^k W_i$) $= W_1 + dots.c + W_k = {v_1 + dots.c + v_k : v_i in W_i}$,
+  For subspaces $W_1, dots, W_k$ of $V$: #notation($sum_(i=1)^k W_i$, meaning: [Sum of subspaces]) $= W_1 + dots.c + W_k = {v_1 + dots.c + v_k : v_i in W_i}$,
   the smallest subspace of $V$ containing every $W_i$.
 ]
 
 #def[Direct sum][
   Let $W, W_1, dots, W_k$ be subspaces of $V$ with $W_i subset.eq W$. $W$ is the _direct sum_ of $W_1, dots, W_k$,
-  written #notation($W = W_1 plus.o dots.c plus.o W_k$), if
+  written $W =$ #notation($W_1 plus.o dots.c plus.o W_k$, meaning: [Direct sum of subspaces]), if
   $ W = sum_(i=1)^k W_i quad "and" quad W_j inter sum_(i != j) W_i = {0} space forall j. $
 ]
 
@@ -267,7 +267,7 @@
 ]
 
 #def[Direct sum of matrices][
-  For $B_1 in M_(m times m) (F)$, $B_2 in M_(n times n) (F)$: #notation($B_1 plus.o B_2$) $= mat(B_1, O; O, B_2) in M_((m+n) times (m+n)) (F)$.
+  For $B_1 in M_(m times m) (F)$, $B_2 in M_(n times n) (F)$: #notation($B_1 plus.o B_2$, meaning: [Direct sum (block diagonal) of matrices]) $= mat(B_1, O; O, B_2) in M_((m+n) times (m+n)) (F)$.
   Recursively, $B_1 plus.o dots.c plus.o B_k = (B_1 plus.o dots.c plus.o B_(k-1)) plus.o B_k$ (block diagonal with blocks $B_1, dots, B_k$).
 ]
 

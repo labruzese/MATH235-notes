@@ -9,7 +9,7 @@ Throughout, $F = RR$ or $CC$.
 
 #def[Inner Product][
   Let $V$ be a vector space over $F$. An _inner product_ on $V$ is a function that assigns to every ordered pair
-  $x, y in V$ a scalar #notation($ip(x, y)$) $in F$ such that $forall x, y, z in V$, $forall c in F$:
+  $x, y in V$ a scalar #notation($ip(x, y)$, meaning: [Inner product]) $in F$ such that $forall x, y, z in V$, $forall c in F$:
   + $ip(x + z, y) = ip(x, y) + ip(z, y)$
   + $ip(c x, y) = c ip(x, y)$
   + $conj(ip(x, y)) = ip(y, x)$, where #notation($conj(c)$, meaning: "Complex conjugation") is complex conjugation
@@ -24,7 +24,7 @@ Throughout, $F = RR$ or $CC$.
 ]
 
 #def[Conjugate Transpose, Adjoint of $A$][
-  For $A in M_(m times n) (F)$, the _conjugate transpose_ or _adjoint_ of $A$ is the $n times m$ matrix #notation($adj(A)$)
+  For $A in M_(m times n) (F)$, the _conjugate transpose_ or _adjoint_ of $A$ is the $n times m$ matrix #notation($adj(A)$, meaning: [Conjugate transpose (adjoint) of $A$])
   with $(adj(A))_(i j) = conj(A_(j i))$ for all $i, j$. If $F = RR$, $A^* = A^t$.
 ]
 
@@ -35,7 +35,7 @@ Throughout, $F = RR$ or $CC$.
 #def[Inner product space][
   An _inner product space_ is a vector space $V$ over $F$ with a specified inner product. _Complex_ if $F = CC$, _real_ if
   $F = RR$. Unless stated otherwise, $F^n$ carries the standard inner product.
-  Key example #notation($H$): continuous $f: [0, 2pi] -> CC$ with $ip(f, g) = 1/(2pi) integral_0^(2pi) f(t) conj(g(t)) dif t$.
+  Key example #notation($H$, meaning: [Continuous $[0, 2pi] -> CC$, with inner product]): continuous $f: [0, 2pi] -> CC$ with $ip(f, g) = 1/(2pi) integral_0^(2pi) f(t) conj(g(t)) dif t$.
 ]
 
 #thm[6.1 — Properties of inner products][
@@ -56,7 +56,7 @@ Throughout, $F = RR$ or $CC$.
 ]
 
 #def[Norm (length)][
-  For $x$ in an inner product space: #notation($norm(x)$) $= sqrt(ip(x, x))$. In $F^n$: $norm(x) = (sum abs(a_i)^2)^(1/2)$.
+  For $x$ in an inner product space: #notation($norm(x)$, meaning: [Norm (length) of $x$]) $= sqrt(ip(x, x))$. In $F^n$: $norm(x) = (sum abs(a_i)^2)^(1/2)$.
 ]
 
 #thm[6.2 — Properties of the norm][
@@ -158,7 +158,7 @@ Throughout, $F = RR$ or $CC$.
 ]
 
 #def[Orthogonal complement][
-  For nonempty $S subset.eq V$: #notation($S^perp$) $= {x in V : ip(x, y) = 0 space forall y in S}$ ("$S$ perp").
+  For nonempty $S subset.eq V$: #notation($S^perp$, meaning: [Orthogonal complement of $S$]) $= {x in V : ip(x, y) = 0 space forall y in S}$ ("$S$ perp").
   $S^perp$ is always a subspace; ${0}^perp = V$, $V^perp = {0}$.
 ]
 
@@ -231,7 +231,7 @@ Throughout, $F = RR$ or $CC$.
 ]
 
 #def[Adjoint of an operator][
-  The operator #notation($T^*$) of Thm 6.9 is the _adjoint_ of $T$. Also $ip(x, T(y)) = ip(T^*(x), y)$ (conjugate both sides).
+  The operator #notation($T^*$, meaning: [Adjoint of $T$]) of Thm 6.9 is the _adjoint_ of $T$. Also $ip(x, T(y)) = ip(T^*(x), y)$ (conjugate both sides).
   In infinite dimensions an adjoint need not exist; when it does, it is defined by the same identity.
 ]
 

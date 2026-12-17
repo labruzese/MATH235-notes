@@ -1,7 +1,7 @@
 #import "notes.typ": *
 #import "functions.typ": *
 
-#set page(paper: "us-letter", margin: 1in, numbering: "1")
+#set page(paper: "us-letter", margin: 1in, numbering: "1", header: nav-header)
 #set text(size: 11pt)
 #set math.mat(delim: "[")
 #set enum(numbering: "(a)")
