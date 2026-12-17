@@ -25,11 +25,19 @@
 
 #let note-outline(title: [Contents], kinds: none) = context {
   heading(level: 1, outlined: false, title)
-  for m in query(<note-env>) {
+  for m in query(selector(<note-env>).or(heading.where(outlined: true))) {
+    let loc = m.location()
+    if m.func() == heading {
+      // Chapter / section headings, interleaved for navigation.
+      let size = if m.level == 1 { 1.1em } else { 1em }
+      v(if m.level == 1 { 0.8em } else { 0.4em }, weak: true)
+      link(loc)[#text(weight: "bold", size: size, m.body) #_leader #_page(loc)]
+      linebreak()
+      continue
+    }
     let v = m.value
     if kinds != none and v.kind not in kinds { continue }
-    let loc = m.location()
-    link(loc)[#v.kind (#v.name) #_leader #_page(loc)]
+    link(loc)[#h(1em)#v.kind (#v.name) #_leader #_page(loc)]
     linebreak()
   }
 }
