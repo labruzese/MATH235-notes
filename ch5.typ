@@ -1,7 +1,7 @@
 #import "notes.typ": *
 #import "functions.typ": *
 
-= Ch. 5: Diagonalization
+= 5 Diagonalization
 
 (§5.3, Matrix Limits and Markov Chains, is omitted.)
 
@@ -279,3 +279,5 @@
   $beta$ is a basis (5.9(d)). For $v in beta_i$, $T(v) = T_(W_i)(v) in W_i$ is a combination of $beta_i$ only, with coefficients
   the corresponding column of $B_i$; all other coordinates are $0$.
 ]
+
+#definitions-index()

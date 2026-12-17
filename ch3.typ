@@ -1,7 +1,7 @@
 #import "notes.typ": *
 #import "functions.typ": *
 
-= Ch. 3: Elementary Matrix Operations and Systems of Linear Equations
+= 3 Elementary Matrix Operations and Systems of Linear Equations
 
 == 3.1 Elementary Matrix Operations and Elementary Matrices
 
@@ -308,3 +308,5 @@
   the columns of $A$ in pivot positions form a basis (3.16(c),(d)). Similarly, to extend an independent set to a basis
   of $F^m$: place its vectors first, followed by a spanning set, and keep the pivot columns.
 ]
+
+#definitions-index()

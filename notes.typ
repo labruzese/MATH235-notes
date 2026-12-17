@@ -1,59 +1,33 @@
-// ───────────────────────── Note environments ─────────────────────────
+// Book-style typesetting for the notes: Computer Modern body, bold sans
+// headings, bold run-in labels with italic statements, and dotted-leader
+// contents pages. Apply with `#show: book` in main.typ.
 
-#let note-env(kind) = (name, body) => {
-  block(width: 100%, above: 1.2em, below: 1.2em, breakable: true)[
-    #metadata((kind: kind, name: name)) <note-env>
-    #h(1.5em)*#kind* (#name). #body
-  ]
-}
+// ───────────────────────── Fonts ─────────────────────────
 
-#let def = note-env("Definition")
-#let thm = note-env("Theorem")
-#let lemma      = note-env("Lemma")
-#let prop = note-env("Proposition")
-#let cor = note-env("Corollary")
+#let serif = "New Computer Modern" // bundled with Typst
+// Helvetica-style sans for headings; the first installed family is used.
+#let sans = ("Liberation Sans", "DejaVu Sans")
 
-#let proof(body) = block(width: 100%, below: 1.2em)[
-  #h(1.5em)_Proof._ #body #h(1fr) $square$
-]
+// ───────────────────────── Name parsing ─────────────────────────
 
-#let notation(symbol, meaning: none) = {
-  [#metadata((symbol: symbol, meaning: meaning)) <note-notation>]
-  symbol
-}
-
-// ───────────────────────── Navigation styling ─────────────────────────
-
-#let _ink = luma(22%)
-#let _muted = luma(52%)
-#let _stripe = luma(96.5%)
-#let _rule = luma(84%)
-#let _accent = rgb("#3d5a78")
-#let _band = rgb("#eef2f6")
-
-// Soft colour per kind of result: (short label, background, text).
-#let _kinds = (
-  "Definition": (short: "Def", plural: "definitions", fill: rgb("#e7eef8"), ink: rgb("#30548a")),
-  "Theorem": (short: "Thm", plural: "theorems", fill: rgb("#e5f2e9"), ink: rgb("#2c6844")),
-  "Corollary": (short: "Cor", plural: "corollaries", fill: rgb("#f6efe0"), ink: rgb("#7d5d26")),
-  "Lemma": (short: "Lem", plural: "lemmas", fill: rgb("#f0e9f6"), ink: rgb("#634683")),
-  "Proposition": (short: "Prop", plural: "propositions", fill: rgb("#edf0f3"), ink: rgb("#4a5361")),
-)
-
-#let _page(loc) = counter(page).at(loc).first()
-#let _leader = box(width: 1fr, repeat[#h(0.45em)#text(fill: luma(78%))[.]#h(0.45em)])
-
-#let _tag(kind, label) = {
-  let k = _kinds.at(kind, default: (fill: luma(94%), ink: _muted))
-  box(
-    fill: k.fill, radius: 2.5pt, width: 3.6em, inset: (y: 0.22em),
-    align(center, text(size: 0.8em, weight: "semibold", fill: k.ink, label)),
-  )
-}
-
-// Split a name like [2.3 — Dimension Theorem] into its number and its title.
 #let _space = [ ].func()
 #let _seq = [a *b*].func()
+
+// Plain-text version of some content (used for sorting).
+#let _plain(c) = {
+  if type(c) == str { return c }
+  if c.func() == _space { return " " }
+  if c.has("text") { return c.text }
+  if c.has("children") {
+    let parts = c.children.map(_plain)
+    return if parts.len() == 0 { "" } else { parts.join() }
+  }
+  if c.has("body") { return _plain(c.body) }
+  if c.has("base") { return _plain(c.base) }
+  ""
+}
+
+// [2.3 — Dimension Theorem] → (num: "2.3", title: [Dimension Theorem]).
 #let _split-name(name) = {
   let kids = if type(name) == str { (text(name),) } else if name.func() == _seq { name.children } else { (name,) }
   let pre = ""
@@ -80,30 +54,146 @@
   (num: none, title: name)
 }
 
-// Turn (kind, name) into a tag ("Cor 2"), a number column ("1.10") and a title.
-#let _classify(kind, name) = {
-  let parts = _split-name(name)
-  let short = _kinds.at(kind, default: (short: kind)).short
-  let tag = short
+// Number, corollary/lemma index, and title of a result.
+//   [1.10 Cor. 2 — …] → (index: "2", number: "1.10", base: "Theorem")
+//   [§6.3 Lemma 2 Cor. — …] → (index: "", number: "2", base: "Lemma")
+#let _parts(kind, name) = {
+  let sp = _split-name(name)
+  let index = ""
   let number = ""
-  if parts.num != none {
+  let base = "Theorem"
+  if sp.num != none {
     // Section prefixes like "§4.2" are redundant under the section heading.
-    let n = parts.num.replace(regex("^§\s*\d+\.\d+\s*"), "")
+    let n = sp.num.replace(regex("^§\s*\d+\.\d+\s*"), "")
     if kind == "Corollary" and n.contains("Cor.") {
       let bits = n.split("Cor.")
       number = bits.at(0).trim()
-      let k = bits.at(1).trim()
-      if k != "" { tag = short + " " + k }
+      index = bits.at(1).trim()
     } else if kind == "Lemma" {
-      let k = n.replace("Lemma", "").trim()
-      if k != "" { tag = short + " " + k }
+      index = n.replace("Lemma", "").trim()
     } else {
       number = n
     }
-    if number.starts-with("Lemma") { number = "Lem " + number.replace("Lemma", "").trim() }
+    if number.starts-with("Lemma") {
+      base = "Lemma"
+      number = number.replace("Lemma", "").trim()
+    }
   }
-  (tag: tag, number: number, title: parts.title)
+  (index: index, number: number, base: base, title: sp.title)
 }
+
+// Heading [1.2 Vector Spaces] → (num: "1.2", title: [Vector Spaces]).
+#let _num-title(body) = {
+  let kids = if body.func() == _seq { body.children } else { (body,) }
+  if kids.len() > 0 and kids.first().func() == text {
+    let m = kids.first().text.match(regex("^(\d+(?:\.\d+)?)\s*(.*)$"))
+    if m != none {
+      let first = m.captures.at(1)
+      let rest = kids.slice(1)
+      let title = if first == "" {
+        while rest.len() > 0 and rest.first().func() == _space { rest = rest.slice(1) }
+        rest.join()
+      } else { ((text(first),) + rest).join() }
+      return (num: m.captures.at(0), title: title)
+    }
+  }
+  (num: none, title: body)
+}
+
+#let _page(loc) = {
+  let style = loc.page-numbering()
+  let c = counter(page).at(loc)
+  if style == none { str(c.first()) } else { numbering(style, ..c) }
+}
+
+#let _leader(fill: black) = box(width: 1fr, repeat(gap: 0.55em, text(fill: fill)[.]))
+
+// ───────────────────────── Note environments ─────────────────────────
+
+#let _label(kind, p) = {
+  if kind == "Theorem" { "Theorem " + p.number }
+  else if kind == "Corollary" or kind == "Lemma" {
+    kind + (if p.index != "" { " " + p.index } else { "" })
+  } else { kind }
+}
+
+#let note-env(kind) = (name, body) => {
+  let p = _parts(kind, name)
+  let head = strong(_label(kind, p))
+  if kind == "Corollary" and p.number != "" { head += [ to #p.base #p.number] }
+  if p.title != none and p.title != [] { head += [ (#p.title)] }
+  // Statements are italic, as in the book; in definitions the defined terms
+  // (written _like this_) come out bold.
+  let statement = {
+    set text(style: "italic")
+    if kind == "Definition" {
+      show emph: it => strong(it.body)
+      body
+    } else { body }
+  }
+  block(width: 100%, above: 1.4em, below: 1.15em, breakable: true)[
+    #metadata((kind: kind, name: name)) <note-env>
+    #h(1.5em)#head. #statement
+  ]
+}
+
+#let def = note-env("Definition")
+#let thm = note-env("Theorem")
+#let lemma = note-env("Lemma")
+#let prop = note-env("Proposition")
+#let cor = note-env("Corollary")
+
+#let proof(body) = block(width: 100%, above: 0.9em, below: 1.3em)[
+  #h(1.5em)_Proof._ #body #h(1fr) #sym.square.filled
+]
+
+#let notation(symbol, meaning: none) = {
+  [#metadata((symbol: symbol, meaning: meaning)) <note-notation>]
+  symbol
+}
+
+// ───────────────────────── Document style ─────────────────────────
+
+#let book(doc) = {
+  set text(font: serif, size: 11pt, lang: "en")
+  set par(justify: true, leading: 0.6em, spacing: 0.9em)
+  // List labels stay upright inside italic statements, like the book's (a), (b).
+  set enum(numbering: n => text(style: "normal", numbering("(a)", n)), indent: 0.4em)
+
+  // Hanging labels for lists like (VS 1) … (VS 8).
+  show terms: it => pad(left: 1.5em, top: 0.2em, bottom: 0.2em, grid(
+    columns: (auto, 1fr), column-gutter: 0.9em, row-gutter: 0.62em,
+    ..it.children.map(i => (text(style: "normal", i.term), i.description)).flatten(),
+  ))
+
+  // Chapter: large bold sans number and title, on a new page.
+  show heading.where(level: 1): it => {
+    pagebreak(weak: true)
+    let p = _num-title(it.body)
+    v(0.6in)
+    block(below: 2.4em, {
+      set text(font: sans, weight: "bold")
+      set par(justify: false)
+      if p.num != none { text(size: 24pt, p.num) + h(0.55em) }
+      text(size: 22pt, p.title)
+    })
+  }
+
+  // Section: "1.2    VECTOR SPACES" in bold sans capitals.
+  show heading.where(level: 2): it => {
+    let p = _num-title(it.body)
+    block(above: 2.1em, below: 1.2em, sticky: true, {
+      set text(font: sans, weight: "bold", size: 11pt, tracking: 0.03em)
+      set par(justify: false)
+      if p.num != none { box(width: 3.4em, p.num) }
+      upper(p.title)
+    })
+  }
+
+  doc
+}
+
+// ───────────────────────── Collecting entries ─────────────────────────
 
 // Chapters → sections → items, in document order.
 #let _collect(target) = {
@@ -126,168 +216,192 @@
   chapters
 }
 
-#let _chapter-band(head) = {
-  let loc = head.location()
-  block(
-    width: 100%, fill: _band, radius: 3pt, inset: (x: 0.7em, y: 0.5em),
-    above: 1.4em, below: 0.7em, sticky: true,
-    link(loc, text(size: 1.12em, weight: "bold", fill: _accent, head.body)
-      + h(1fr) + text(fill: _muted, str(_page(loc)))),
-  )
-}
-
-#let _section-line(head) = {
-  let loc = head.location()
-  block(
-    width: 100%, stroke: (bottom: 0.5pt + _rule), inset: (x: 0.2em, bottom: 0.25em),
-    above: 0.9em, below: 0.3em, sticky: true,
-    link(loc, text(weight: "semibold", fill: _accent, head.body)
-      + h(1fr) + text(fill: _muted, str(_page(loc)))),
-  )
-}
-
-#let _legend = {
-  set text(size: 0.9em)
-  for (kind, k) in _kinds.pairs() {
-    box(_tag(kind, k.short)) + h(0.35em) + text(fill: _muted, k.plural) + h(1em)
-  }
-}
-
 // ───────────────────────── Contents ─────────────────────────
 
-#let note-outline(title: [Contents], kinds: none) = context {
-  [#heading(level: 1, outlined: false, bookmarked: true, title) <contents>]
-  let chapters = _collect(<note-env>)
-  set text(fill: _ink)
+// Column positions, as in the book: chapter number | section number | title | page.
+#let _c1 = 22pt
+#let _c2 = 34pt
 
-  // 1. At a glance: chapters and sections only.
-  block(below: 0.6em, text(weight: "bold", fill: _accent, size: 1.05em)[At a glance])
-  {
-    set par(leading: 0.55em)
-    for ch in chapters {
-      if ch.head != none {
-        let loc = ch.head.location()
-        block(above: 0.8em, below: 0.35em, link(loc,
-          text(weight: "bold", ch.head.body) + _leader + text(weight: "bold", str(_page(loc)))))
-      }
-      for s in ch.sections {
-        if s.head == none { continue }
-        let loc = s.head.location()
-        block(above: 0.3em, below: 0.3em, inset: (left: 1.2em), link(loc,
-          s.head.body + _leader + text(fill: _muted, str(_page(loc)))))
-      }
-    }
-    block(above: 0.9em, link(<notation>,
-      text(weight: "bold")[Notation index] + _leader + text(weight: "bold", context str(_page(locate(<notation>))))))
+#let _toc-chapter(head) = {
+  let p = _num-title(head.body)
+  let loc = head.location()
+  block(above: 1.9em, below: 1em, sticky: true, link(loc, {
+    set text(font: sans, weight: "bold", size: 13pt)
+    grid(columns: (_c1, 1fr, auto), if p.num != none { p.num }, p.title, _page(loc))
+  }))
+}
+
+#let _toc-line(head, num: none, title: none) = {
+  let loc = if type(head) == location { head } else { head.location() }
+  let t = if title != none { title } else { _num-title(head.body).title }
+  let n = if num != none { num } else if type(head) != location { _num-title(head.body).num }
+  block(above: 0.62em, below: 0.62em, link(loc, grid(
+    columns: (_c1, _c2, 1fr, 2.4em),
+    [], if n != none { n }, [#t #_leader()], align(right, _page(loc)),
+  )))
+}
+
+#let _toc-items(items) = {
+  if items.len() == 0 { return }
+  set text(size: 9.5pt)
+  let cells = ()
+  for m in items {
+    let loc = m.location()
+    let p = _parts(m.value.kind, m.value.name)
+    let label = (
+      "Definition": "Def.",
+      "Theorem": "Thm.",
+      "Corollary": "Cor." + (if p.index != "" { " " + p.index } else { "" }),
+      "Lemma": "Lemma" + (if p.index != "" { " " + p.index } else { "" }),
+      "Proposition": "Prop.",
+    ).at(m.value.kind, default: m.value.kind)
+    let number = if p.base == "Lemma" and p.number != "" { "L" + p.number } else { p.number }
+    cells += (
+      [],
+      emph(label),
+      number,
+      link(loc)[#p.title #_leader(fill: luma(62%))],
+      link(loc, align(right, _page(loc))),
+    )
   }
+  block(above: 0.35em, below: 0.75em, grid(
+    columns: (_c1 + _c2, 3.6em, 2.6em, 1fr, 2.4em),
+    row-gutter: 0.5em,
+    ..cells,
+  ))
+}
 
-  // 2. Every result, grouped by section.
-  pagebreak(weak: true)
-  block(below: 0.5em, text(weight: "bold", fill: _accent, size: 1.05em)[All results by section])
-  block(below: 0.8em, _legend)
-
-  set text(size: 0.92em)
+// Book-style contents. Pass detailed: true to list every result under its section.
+#let _contents(detailed: false, kinds: none) = context {
+  let chapters = _collect(<note-env>)
   for ch in chapters {
-    if ch.head != none { _chapter-band(ch.head) }
+    if ch.head != none { _toc-chapter(ch.head) }
     for s in ch.sections {
-      let items = s.items.filter(m => kinds == none or m.value.kind in kinds)
-      if items.len() == 0 { continue }
-      if s.head != none { _section-line(s.head) }
-      let cells = ()
-      for m in items {
-        let loc = m.location()
-        let c = _classify(m.value.kind, m.value.name)
-        cells += (
-          _tag(m.value.kind, c.tag),
-          text(fill: _muted, number-width: "tabular", c.number),
-          link(loc, c.title),
-          link(loc, text(fill: _muted, str(_page(loc)))),
-        )
+      if s.head != none { _toc-line(s.head) }
+      if detailed {
+        _toc-items(s.items.filter(m => kinds == none or m.value.kind in kinds))
       }
-      grid(
-        columns: (3.9em, 3.3em, 1fr, 2em),
-        align: (left + horizon, left + horizon, left + horizon, right + horizon),
-        inset: (x: 0.35em, y: 0.3em),
-        fill: (_, y) => if calc.odd(y) { _stripe },
-        ..cells,
-      )
     }
+  }
+}
+
+#let note-outline(kinds: none) = {
+  [#heading(level: 1, outlined: false, bookmarked: true)[Contents] <contents>]
+  context {
+    _toc-line(locate(<detailed-contents>), title: [Detailed Contents])
+    _toc-line(locate(<notation>), title: [Notation])
+  }
+  _contents()
+
+  [#heading(level: 1, outlined: false, bookmarked: true)[Detailed Contents] <detailed-contents>]
+  _contents(detailed: true, kinds: kinds)
+}
+
+// ───────────────────────── Index of definitions ─────────────────────────
+
+// Alphabetical list of the current chapter's definitions; call at the end of a chapter.
+#let definitions-index() = {
+  heading(level: 2)[Index of Definitions]
+  context {
+    let chs = query(heading.where(level: 1, outlined: true).before(here()))
+    if chs.len() == 0 { return }
+    let defs = query(selector(<note-env>).after(chs.last().location()).before(here()))
+      .filter(m => m.value.kind == "Definition")
+    let entries = defs
+      .map(m => (m: m, title: _split-name(m.value.name).title))
+      .map(e => e + (key: lower(_plain(e.title)).replace(regex("^[^\p{L}\d]+"), "")))
+      .sorted(key: e => e.key)
+    set par(justify: false)
+    columns(2, gutter: 2.4em, grid(
+      columns: (1fr, 1.6em), row-gutter: 0.55em,
+      ..entries.map(e => {
+        let loc = e.m.location()
+        (link(loc)[#e.title #_leader(fill: luma(62%))], link(loc, align(right, _page(loc))))
+      }).flatten(),
+    ))
   }
 }
 
 // ───────────────────────── Notation index ─────────────────────────
 
-#let notation-index(title: [Notation]) = context {
-  pagebreak(weak: true)
-  [#heading(level: 1, outlined: false, bookmarked: true, title) <notation>]
-  set text(fill: _ink)
-  block(below: 0.9em, text(fill: _muted, size: 0.92em)[
-    Grouped by the section where each symbol is introduced. Click a meaning or page number to jump there.
-  ])
-
-  let groups = ()
-  for ch in _collect(<note-notation>) {
-    for s in ch.sections {
-      if s.items.len() > 0 { groups.push(s) }
+#let notation-index() = {
+  [#heading(level: 1, outlined: false, bookmarked: true)[Notation] <notation>]
+  context {
+    let groups = ()
+    for ch in _collect(<note-notation>) {
+      for s in ch.sections {
+        if s.items.len() > 0 { groups.push(s) }
+      }
+    }
+    set par(justify: false)
+    for g in groups {
+      if g.head != none {
+        let p = _num-title(g.head.body)
+        block(above: 1.3em, below: 0.6em, sticky: true, link(g.head.location(), {
+          set text(font: sans, weight: "bold", size: 9pt, tracking: 0.03em)
+          if p.num != none { box(width: 3.1em, p.num) }
+          upper(p.title)
+        }))
+      }
+      let cells = ()
+      for n in g.items {
+        let loc = n.location()
+        let owners = query(selector(<note-env>).before(loc))
+        let target = if owners.len() > 0 { owners.last().location() } else { loc }
+        let meaning = if n.value.meaning != none { n.value.meaning }
+          else if owners.len() > 0 { _split-name(owners.last().value.name).title }
+          else { [] }
+        cells += (
+          n.value.symbol,
+          link(target)[#meaning #_leader(fill: luma(62%))],
+          link(target, align(right, _page(target))),
+        )
+      }
+      pad(left: 2.7em, grid(
+        columns: (8.5em, 1fr, 2em), row-gutter: 0.55em, align: horizon, ..cells,
+      ))
     }
   }
-
-  set text(size: 0.92em)
-  columns(2, gutter: 1.8em, for g in groups {
-    if g.head != none {
-      let loc = g.head.location()
-      block(
-        width: 100%, stroke: (bottom: 0.5pt + _rule), inset: (x: 0.2em, bottom: 0.25em),
-        above: 1em, below: 0.3em, sticky: true,
-        link(loc, text(weight: "semibold", fill: _accent, g.head.body)),
-      )
-    }
-    let cells = ()
-    for n in g.items {
-      let loc = n.location()
-      let owners = query(selector(<note-env>).before(loc))
-      let target = if owners.len() > 0 { owners.last().location() } else { loc }
-      let meaning = if n.value.meaning != none { n.value.meaning }
-        else if owners.len() > 0 { _split-name(owners.last().value.name).title }
-        else { [] }
-      cells += (
-        n.value.symbol,
-        link(target, meaning),
-        link(target, text(fill: _muted, str(_page(target)))),
-      )
-    }
-    grid(
-      columns: (7em, 1fr, 1.8em),
-      align: (left + horizon, left + horizon, right + horizon),
-      inset: (x: 0.3em, y: 0.38em),
-      fill: (_, y) => if calc.odd(y) { _stripe },
-      ..cells,
-    )
-  })
 }
 
-// ───────────────────────── Running header ─────────────────────────
+// ───────────────────────── Running head and foot ─────────────────────────
 
-// Current section on the left; links back to Contents / Notation on the right.
-// Shown only on pages after the front matter.
+#let _on-page(h, p) = h.location().page() == p
+
+// "Sec. 1.3 Subspaces" on the left; Contents · Notation and the page number on the right.
+// Nothing on chapter-opening pages (their number goes in the footer instead).
 #let nav-header = context {
-  let chapters = query(heading.where(level: 1, outlined: true))
-  if chapters.len() == 0 { return }
   let p = here().page()
-  if p < chapters.first().location().page() { return }
-  let on-page(h) = h.location().page() == p
+  if query(heading.where(level: 1)).filter(h => _on-page(h, p)).len() > 0 { return }
+  // A heading counts for this page if it comes before the page, or sits near its top.
   let current(level) = {
-    let here-hs = query(heading.where(level: level, outlined: true)).filter(on-page)
-    if here-hs.len() > 0 { return here-hs.first() }
-    let before = query(heading.where(level: level, outlined: true).before(here()))
-    if before.len() > 0 { before.last() } else { none }
+    let hs = query(heading.where(level: level, outlined: true)).filter(h => {
+      let pos = h.location().position()
+      pos.page < p or (pos.page == p and pos.y < 2in)
+    })
+    if hs.len() > 0 { hs.last() } else { none }
   }
-  let ch = current(1)
   let sec = current(2)
-  set text(size: 0.8em, fill: _muted)
-  let left = if ch != none and on-page(ch) { [] }
-    else if sec != none { sec.body }
-    else if ch != none { ch.body }
-  block(width: 100%, stroke: (bottom: 0.4pt + luma(88%)), inset: (bottom: 0.35em),
-    left + h(1fr) + link(<contents>)[Contents] + h(0.6em) + [·] + h(0.6em) + link(<notation>)[Notation])
+  let ch = current(1)
+  let left = if sec != none {
+    let q = _num-title(sec.body)
+    if q.num != none [Sec. #q.num #h(0.3em) #q.title] else { q.title }
+  } else if ch != none {
+    let q = _num-title(ch.body)
+    [Chap. #q.num #h(0.3em) #q.title]
+  }
+  set text(size: 9.5pt)
+  grid(
+    columns: (1fr, auto),
+    emph(left),
+    smallcaps[#link(<contents>)[Contents] #h(0.3em)·#h(0.3em) #link(<notation>)[Notation]]
+      + h(1.4em) + strong(counter(page).display()),
+  )
+}
+
+#let nav-footer = context {
+  let p = here().page()
+  if query(heading.where(level: 1)).filter(h => _on-page(h, p)).len() > 0 {
+    align(center, text(size: 9.5pt, counter(page).display()))
+  }
 }

@@ -1,23 +1,21 @@
 #import "notes.typ": *
 #import "functions.typ": *
 
-#set page(paper: "us-letter", margin: 1in, numbering: "1", header: nav-header)
-#set text(size: 11pt)
+#set page(paper: "us-letter", margin: (x: 1.15in, y: 1in), numbering: "i")
 #set math.mat(delim: "[")
-#set enum(numbering: "(a)")
+#show: book
 
+// Front matter (roman page numbers)
 #note-outline()
 #notation-index()
-#pagebreak()
+
+// Body (arabic page numbers from 1, running heads)
+#set page(numbering: "1", header: nav-header, footer: nav-footer)
+#counter(page).update(1)
 
 #include "ch1.typ"
-#pagebreak()
 #include "ch2.typ"
-#pagebreak()
 #include "ch3.typ"
-#pagebreak()
 #include "ch4.typ"
-#pagebreak()
 #include "ch5.typ"
-#pagebreak()
 #include "ch6.typ"

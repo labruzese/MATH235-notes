@@ -1,7 +1,7 @@
 #import "notes.typ": *
 #import "functions.typ": *
 
-= Ch. 4: Determinants
+= 4 Determinants
 
 == 4.1 Determinants of Order 2
 
@@ -231,3 +231,5 @@
   + $det(A^t) = det(A)$.
   + Similar matrices have the same determinant.
 ]
+
+#definitions-index()

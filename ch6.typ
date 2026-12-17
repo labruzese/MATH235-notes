@@ -1,7 +1,7 @@
 #import "notes.typ": *
 #import "functions.typ": *
 
-= Ch. 6: Inner Product Spaces
+= 6 Inner Product Spaces
 
 Throughout, $F = RR$ or $CC$.
 
@@ -428,3 +428,5 @@ Throughout, $F = RR$ or $CC$.
   self-adjoint and $ip(T(x), x) > 0$ [$>= 0$] $forall x != 0$. An $n times n$ matrix $A$ is positive definite [semidefinite] if
   $L_A$ is.
 ]
+
+#definitions-index()

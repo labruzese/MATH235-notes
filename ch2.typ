@@ -1,7 +1,7 @@
 #import "notes.typ": *
 #import "functions.typ": *
 
-= Ch. 2: Linear Transformations and Matrices
+= 2 Linear Transformations and Matrices
 
 == 2.1 Linear Transformations, Null Spaces, and Ranges
 
@@ -441,3 +441,5 @@
   $T: V -> W$, $beta, beta'$ ordered bases of $V$, $gamma, gamma'$ ordered bases of $W$. With $Q = [I_V]_(beta')^beta$ and
   $P = [I_W]_(gamma')^gamma$: $[T]_(beta')^(gamma') = P^(-1) [T]_beta^gamma Q$.
 ]
+
+#definitions-index()

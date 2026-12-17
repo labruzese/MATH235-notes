@@ -1,7 +1,7 @@
 #import "notes.typ": *
 #import "functions.typ": *
 
-= Ch. 1: Vector Spaces
+= 1 Vector Spaces
 
 Throughout, $F$ denotes a field (in practice $RR$ or $CC$).
 
@@ -357,3 +357,5 @@ Throughout, $F$ denotes a field (in practice $RR$ or $CC$).
   Uniqueness of the interpolant: two such polynomials have the same coordinates $g(c_i) = b_i$ in $beta$.
   If $g in P_n (F)$ vanishes at $c_0, dots, c_n$, then $g = sum 0 dot f_i = 0$.
 ]
+
+#definitions-index()
